@@ -7,7 +7,7 @@ vim.api.nvim_create_autocmd('FileType', {
         type = vim.fn.mode(),
         exclusive = vim.o.selection == 'exclusive',
       })
-      -- Type the selection into the REPL pane of this Rex session. rex send reads REX_SESSION.
+      -- Type the selection into the REPL pane of this Rex session. rex send finds the session from REX_BLOCK.
       vim.system({ 'rex', 'send', '-b', 'REPL' }, {
         stdin = table.concat(lines, '\n') .. '\n',
         text = true,

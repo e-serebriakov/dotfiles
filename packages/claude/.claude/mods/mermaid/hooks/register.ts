@@ -15,13 +15,15 @@ export const register: Register = on => {
     if (!text.includes('```mermaid')) return next(e)
 
     // The reply is indented under its bullet.
-    const width = e.viewport ? String(e.viewport.columns - 4) : 'auto'
+    // Without a measured viewport, mermaid-ascii gets no width: its `auto` needs stdout to be a terminal, and here it is a pipe.
+    const width = e.viewport ? String(e.viewport.columns - 4) : ''
+    const widthArgs = width ? ['--max-width', width] : []
     const draw = (source: string) => {
       const key = `${width}\n${source}`
       let drawing = drawings.get(key)
       if (!drawing) {
         drawing = $.process
-          .run(['mermaid-ascii', '-p', '0', '-y', '2', '--max-width', width, '-f', '-'], { stdin: source, timeoutMs: 5000 })
+          .run(['mermaid-ascii', '-p', '0', '-y', '2', ...widthArgs, '-f', '-'], { stdin: source, timeoutMs: 5000 })
           .then(
             ran => (ran.exitCode === 0 && ran.stdout.trim() ? ran.stdout.trimEnd() : null),
             () => null,

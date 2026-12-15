@@ -42,7 +42,7 @@ render = true
 hidden = false
 
 # Space t r reloads buffers after the agent pane edits files. Helix does not reload them automatically.
-# Space t e and Space t l type the code into the REPL pane of this Rex session. rex send reads REX_SESSION.
+# Space t e and Space t l type the code into the REPL pane of this Rex session. rex send finds the session from REX_BLOCK.
 # awk 1 ends the text with a line end, so the REPL evaluates it. Helix shows no error when a failed command
 # writes to stderr, so 2>/dev/null discards the Rex message. A missing pane then shows "Shell command failed: status 3".
 [keys.normal.space.t]
