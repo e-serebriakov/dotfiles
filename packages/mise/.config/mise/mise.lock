@@ -82,6 +82,10 @@ url = "https://github.com/ClementTsang/bottom/releases/download/0.15.0/bottom_aa
 url_api = "https://api.github.com/repos/ClementTsang/bottom/releases/assets/696808719"
 provenance = "github-attestations"
 
+[[tools."cargo:gitu"]]
+version = "0.44.0"
+backend = "cargo:gitu"
+
 [[tools.claude]]
 version = "2.1.331"
 backend = "aqua:anthropics/claude-code"
@@ -519,6 +523,10 @@ url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/78073
 checksum = "sha256:5a145656d5067144001bfce6648767fd3254599aa736f1ffdb7fb907760b8ca1"
 url = "https://github.com/BurntSushi/ripgrep/releases/download/16.0.0/ripgrep-16.0.0-aarch64-apple-darwin.tar.gz"
 url_api = "https://api.github.com/repos/BurntSushi/ripgrep/releases/assets/780739338"
+
+[[tools.rust]]
+version = "1.100.1"
+backend = "core:rust"
 
 [[tools.shellcheck]]
 version = "0.11.0"

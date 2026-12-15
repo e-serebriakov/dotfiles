@@ -24,6 +24,8 @@ zoxide = "0.10.0"
 gh = "2.105.0"
 git-town = "24.2.0"
 gitu = { version = "0.44.0", os = ["macos", "linux/x64"] } # no linux-arm64 release
+"cargo:gitu" = { version = "0.44.0", os = ["linux/arm64"] } # built from source; keep in step with gitu
+rust = { version = "1.100.1", os = ["linux/arm64"] } # only to build cargo:gitu
 
 just = "1.59.0"
 lazydocker = "0.25.2"
