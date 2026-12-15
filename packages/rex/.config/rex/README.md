@@ -81,19 +81,19 @@ To reach a development server on the machine, run `rex -S devbox forward open <p
 
 ## Agent status
 
-Claude Code hooks run [`status.sh`](status.sh), which reports the state of Claude Code to Rex.
+The `rex-status` plugin from [claude-mods](https://github.com/e-serebriakov/claude-mods) reports the state of Claude Code to Rex.
+`settings.json` enables it. It also carries the SessionStart hook that `rex skill setup` would add to `settings.json`.
 Rex shows the state on the tab and in the session list: working, blocked on a permission prompt, or done.
 Configure the indicators, notifications, and sounds in Settings > Notifications > Program Activity.
-Restart a running Claude Code session to load the hooks.
+Restart a running Claude Code session to load the plugin.
 
 zsh reports shell commands that run for 10 seconds or more in the same way: done or error.
 Rex marks only work you have not seen, so to quit an editor in the pane you look at shows nothing. See the end of `.zshrc`.
 
 ## Images and diagrams
 
-Claude Code in Rex shows PNG images in the conversation with the `show_image` tool of the [show-image mod](../../../claude/.claude/mods/show-image).
-`.zshrc` loads the mod and sets `CLAUDE_CODE_FORCE_TERMINAL_IMAGES`, because Claude Code does not detect that Rex draws kitty graphics.
-Restart Claude Code after you change the mod.
+Claude Code in Rex shows PNG images in the conversation with the `show_image` tool of the `show-image` plugin from [claude-mods](https://github.com/e-serebriakov/claude-mods).
+`.zshrc` sets `CLAUDE_CODE_FORCE_TERMINAL_IMAGES` in Rex, because Claude Code does not detect that Rex draws kitty graphics.
 
 The global `CLAUDE.md` tells agents to write Mermaid flowcharts and sequence diagrams in `mermaid` code blocks.
-The [mermaid mod](../../../claude/.claude/mods/mermaid) draws them as text with mermaid-ascii, in any terminal.
+The `mermaid` plugin from [claude-mods](https://github.com/e-serebriakov/claude-mods) draws them as text with mermaid-ascii, in any terminal.
