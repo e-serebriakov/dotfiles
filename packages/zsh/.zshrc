@@ -219,7 +219,7 @@ claude() {
 # Claude Code loads mods only from the folders listed here, separated by colons.
 # The mermaid mod draws mermaid code blocks in replies as text diagrams.
 export CLAUDE_CODE_PLUGIN_DIRS=~/.claude/mods/mermaid
-if [[ -n $REX_SESSION ]]; then
+if [[ -n $REX_BLOCK ]]; then
   # The show-image mod gives Claude a tool that draws a PNG in the conversation.
   # Rex draws kitty graphics with Unicode placeholders, but Claude Code does not detect it.
   CLAUDE_CODE_PLUGIN_DIRS+=:~/.claude/mods/show-image
@@ -230,7 +230,7 @@ fi
 # Rex shows the state on the tab and in the session list, as it does for Claude Code.
 # Rex marks only work you have not seen. When you quit an editor, you look at its pane, so it shows nothing.
 # Ctrl+C (status 130) reports nothing. zsh gives each precmd hook the status of the command.
-if [[ -n $REX_SESSION ]]; then
+if [[ -n $REX_BLOCK ]]; then
   autoload -Uz add-zsh-hook
   _rex_status_preexec() { _rex_start=$SECONDS }
   _rex_status_precmd() {
