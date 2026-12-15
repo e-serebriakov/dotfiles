@@ -77,7 +77,10 @@
   "sandbox": {
     "enabled": true,
     "failIfUnavailable": true,
-    "excludedCommands": ["mise outdated", "mise outdated *"]
+    "excludedCommands": [
+      "mise outdated",
+      "mise outdated *"
+    ]
   },
   "modelSettings": {
     "claude-opus-5-5": {
